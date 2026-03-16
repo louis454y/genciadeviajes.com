@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Duncan Travel | Agencia VIP</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Inter:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<div id="loader-wrapper">
+    <div class="loader-content">
+        <div class="plane-scene">
+            <div class="plane-wrapper">
+                <svg class="plane-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+                    <path d="M21 12L9 21l2-9-2-9 12 9z" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M3 12h1m3 0h1m3 0h1" stroke-linecap="round" stroke-linejoin="round" class="plane-wind"/>
+                </svg>
+                <div class="engine-glow"></div>
+            </div>
+            <div class="speed-lines">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+
+        <audio id="loading-music" loop>
+    <source src="loading-music.mp3" type="audio/mpeg">
+</audio>
+        
+ <div class="loading-container">
+    <div class="loading-bar-track">
+        <div class="loading-bar-fill" id="progress-bar"></div>
+    </div>
+    <div class="loading-info">
+        <div class="status-column">
+            <span class="status-msg">PREPARANDO DESPEGUE...</span>
+            <span class="audio-hint" style="font-size: 0.65rem; color: #007aff; opacity: 0.8; display: block; margin-top: 4px; letter-spacing: 1px; animation: blink 1.5s infinite;">HAGA CLIC PARA SINTONIZAR SEÑAL</span>
+        </div>
+        <span class="percentage" id="load-percentage">0%</span>
+    </div>
+</div>
+
+<style>
+    /* Esto asegura que el porcentaje y los textos no se choquen */
+    .loading-info {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-top: 10px;
+        width: 100%;
+    }
+    .status-column {
+        display: flex;
+        flex-direction: column;
+        text-align: left;
+    }
+    @keyframes blink {
+        0%, 100% { opacity: 0.3; }
+        50% { opacity: 1; }
+    }
+</style>
+
+    </div>
+</div>
+
+<body>
+    <header class="fixed-menu">
+        <div class="logo">DUNCAN_</div>
+
+        <div class="menu-toggle" id="mobile-menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+        <nav class="main-nav" id="nav-menu">
+            <a href="#" class="nav-link active">Inicio</a>
+            <a href="#" class="nav-link">Hoteles</a>
+            <a href="#" class="nav-link">Paquetes</a>
+            <a href="#" class="nav-link">Transporte VIP</a>
+            <a href="#" class="nav-link">Actividades Acuáticas</a>
+            <a href="#" class="nav-link">Sobre Nosotros</a>
+            <a href="#" class="nav-link">Contacto</a>
+        </nav>
+    </header>
+
+    <div id="ui-layer">
+        <div id="hotels-screen" class="screen-overlay">
+            <div class="hotels-grid" id="hotels-container"></div>
+        </div>
+
+        <div id="packages-screen" class="screen-overlay">
+            <div class="packages-grid" id="packages-container"></div>
+        </div>
+
+        <div id="transport-screen" class="screen-overlay">
+            <div class="hotels-grid" id="transport-container"></div>
+        </div>
+
+        <div id="aquatic-screen" class="screen-overlay">
+            <div class="hotels-grid" id="aquatic-container"></div>
+        </div>
+
+        <div id="sobre nosotros-screen" class="screen-overlay">
+            <div class="about-container">
+                <div class="about-card">
+                    <span class="cyber-tag">ESTABLECIDOS EN 2026</span>
+                    <h2>NUESTRA MISIÓN</h2>
+                    <p>En Duncan Travel no vendemos viajes, diseñamos saltos cuánticos. Somos la primera agencia interestelar dedicada a experiencias de lujo que desafían los límites de lo convencional, conectando a la élite con los destinos más exóticos del mañana.</p>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <span>+500</span>
+                            <p>Destinos</p>
+                        </div>
+                        <div class="stat-item">
+                            <span>24/7</span>
+                            <p>Soporte IA</p>
+                        </div>
+                        <div class="stat-item">
+                            <span>100%</span>
+                            <p>Exclusividad</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="contacto-screen" class="screen-overlay">
+            <div class="contact-container">
+                <form class="contact-form">
+                    <div class="form-header">
+                        <h2>CONEXIÓN DUNCAN</h2>
+                        <p>Envía una señal y nuestro equipo de élite establecerá contacto.</p>
+                    </div>
+                    <input type="text" placeholder="NOMBRE COMPLETO" class="cyber-input" required>
+                    <input type="email" placeholder="CORREO ELECTRÓNICO" class="cyber-input" required>
+                    <textarea placeholder="TU MENSAJE O DESTINO DE INTERÉS..." class="cyber-input" rows="4" required></textarea>
+                    <button type="submit" class="btn-cta">ENVIAR SEÑAL</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="hero-text" id="hero-content">
+            <h1 id="main-title">VIAJA AL MAÑANA</h1>
+           <p id="main-desc" class="frase-vip">Experiencias exclusivas con tecnología de vanguardia. Tu próximo destino no está en el mapa, está en el futuro.</p>
+            <button class="btn-cta">EXPLORAR AHORA</button>
+        </div>
+
+        <footer>© 2026 Duncan Interstellar Travel | Elite Experience</footer>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
